@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Тормоз для паники</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none; /* чтобы не бликовало при касаниях */
+        }
+        body {
+            background: #1a2a3a;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 16px;
+        }
+        .card {
+            max-width: 600px;
+            width: 100%;
+            background: #fef9e8;
+            border-radius: 48px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+            padding: 24px 20px 32px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        h1 {
+            font-size: 1.9rem;
+            margin: 0 0 8px 0;
+            color: #1e3c3f;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .sub {
+            color: #4a6272;
+            border-bottom: 1px solid #ffcd94;
+            display: inline-block;
+            padding-bottom: 6px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        .big-btn {
+            background: #e67e22;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            padding: 18px 20px;
+            width: 100%;
+            border-radius: 80px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #b45a1a;
+            transition: 0.07s linear;
+            margin: 10px 0 20px;
+        }
+        .big-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 4px 0 #b45a1a;
+        }
+        .timer-panel {
+            background: #2c3e2f1a;
+            background: #e9f0e6;
+            border-radius: 60px;
+            padding: 10px;
+            margin: 15px 0;
+        }
+        .timer {
+            font-size: 3.2rem;
+            font-family: monospace;
+            font-weight: bold;
+            background: #1e2a2c;
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 60px;
+            color: #f5bc70;
+            letter-spacing: 5px;
+        }
+        .step-box {
+            background: white;
+            border-radius: 36px;
+            padding: 18px;
+            margin: 20px 0;
+            text-align: left;
+            border-left: 12px solid #e67e22;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+        }
+        .step-text {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #2d3e40;
+        }
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        .checklist li {
+            background: #fff3e0;
+            margin: 10px 0;
+            padding: 14px 18px;
+            border-radius: 50px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #1f3b3e;
+        }
+        .checklist li input {
+            width: 24px;
+            height: 24px;
+            transform: scale(1.2);
+            margin-right: 8px;
+        }
+        .grounding {
+            background: #d9e3e8;
+            border-radius: 32px;
+            padding: 14px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1a3b3f;
+        }
+        hr {
+            margin: 20px 0;
+            border-color: #ffcd94;
+        }
+        footer {
+            font-size: 0.75rem;
+            color: #887b6b;
+            margin-top: 24px;
+        }
+        button:active {
+            transform: scale(0.97);
+        }
+        @media (max-width: 500px) {
+            .step-text { font-size: 1.2rem; }
+            .timer { font-size: 2.5rem; padding: 6px 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="card" id="app">
+    <h1>🧠 ТОРМОЗ ДЛЯ ПАНИКИ</h1>
+    <div class="sub">вернись в тело · сбрось адреналин</div>
+
+    <button class="big-btn" id="startBtn">⚡ ЗАПУСТИТЬ ПЕРЕКЛЮЧЕНИЕ ⚡</button>
+
+    <div class="timer-panel">
+        <span class="timer" id="timerDisplay">01:00</span>
+        <div style="font-size: 0.8rem; margin-top: 8px;">секунд до победы</div>
+    </div>
+
+    <div class="step-box" id="stepBox">
+        <div class="step-text" id="stepText">👇 Нажми на кнопку 👇</div>
+        <div id="dynamicArea"></div>
+    </div>
+
+    <div class="grounding">
+        🌍 <strong>5-4-3-2-1 (назови вслух или про себя):</strong><br>
+        5 предметов, которые ты <strong>видишь</strong> → 4 материала, которые <strong>чувствуешь</strong> → 3 звука, которые <strong>слышишь</strong> → 2 запаха или вкуса → 1 часть тела, которая <strong>двигается</strong> (дыхание).
+    </div>
+    <hr>
+    <div class="grounding">
+        📍 ПРОСТЫЕ ШАГИ:<br>
+        • ущипни себя за мочку уха<br>
+        • сожми подушку или край футболки<br>
+        • глубоко выдохни в трубочку (губы сложи)<br>
+        • скажи: «Это адреналин. Я в безопасности»
+    </div>
+    <footer>не борись — проживи. паника — это волна, она схлынет.</footer>
+</div>
+
+<script>
+    // ---------- ПЕРЕМЕННЫЕ ----------
+    let activeTimer = null;
+    let timeLeft = 60;        // секунд
+    let isRunning = false;
+    let currentStepIndex = 0;
+
+    const startBtn = document.getElementById('startBtn');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const stepText = document.getElementById('stepText');
+    const dynamicArea = document.getElementById('dynamicArea');
+    const stepBox = document.getElementById('stepBox');
+
+    // ----- ПОСЛЕДОВАТЕЛЬНОСТЬ действий (противо-панический протокол)
+    const steps = [
+        { instruction: "🔘 КАСАНИЕ: нажми на любую кнопку (например, эту строку)", actionType: "touch_button", done: false },
+        { instruction: "💨 ДЫХАНИЕ: вдох носом (4 сек) → задержка (2 сек) → выдох ртом (6 сек). Повтори 3 раза", actionType: "manual", done: false },
+        { instruction: "🎨 НАЗОВИ: 3 любых цвета, которые видишь в комнате", actionType: "input_text", placeholder: "Напиши их", done: false },
+        { instruction: "🏃‍♂️ ТЕЛО: встань и присядь 3 раза (можно держаться за стол)", actionType: "checkbox", checkboxLabel: "✅ Я сделал(а) 3 приседания", done: false },
+        { instruction: "🖐️ ОЩУЩЕНИЯ: коснись 4 разных материалов (стекло/ткань/дерево/пластик)", actionType: "checkbox", checkboxLabel: "✅ коснулся(лась) 4 материалов", done: false },
+        { instruction: "🎵 ЗВУКИ: назови 3 звука, которые слышишь прямо сейчас (шелест, гул, дыхание)", actionType: "input_text", placeholder: "Напиши звуки", done: false },
+        { instruction: "🧊 ФИНИШ: умой лицо холодной водой или положи что-то холодное на запястья", actionType: "checkbox", checkboxLabel: "✅ Сделал(а)", done: false }
+    ];
+
+    // сброс шагов (done = false)
+    function resetSteps() {
+        for (let i = 0; i < steps.length; i++) {
+            steps[i].done = false;
+        }
+        currentStepIndex = 0;
+    }
+
+    // отобразить текущий шаг в зависимости от его типа
+    function renderCurrentStep() {
+        if (!stepBox) return;
+        if (currentStepIndex >= steps.length) {
+            // все шаги пройдены, поздравление
+            stepText.innerText = "✅ ТЫ СПРАВИЛСЯ! ✅";
+            dynamicArea.innerHTML = `<div style="text-align:center; padding:12px; background:#cbd68f; border-radius:28px;">🌀 Паника утихает. Сделай ещё 3 глубоких выдоха. Ты в безопасности. 🌀</div>`;
+            return;
+        }
+
+        const step = steps[currentStepIndex];
+        stepText.innerText = step.instruction;
+
+        if (step.actionType === "touch_button") {
+            // создадим большую зону для нажатия
+            dynamicArea.innerHTML = `<button id="touchBtn" style="background:#ffaa55; border:none; padding:16px; border-radius:60px; width:100%; font-size:1.5rem;">⚠️ НАЖМИ СЮДА (ЛЮБУЮ КНОПКУ) ⚠️</button>
+                                      <div style="margin-top:8px; font-size:0.8rem;">(нажми хоть на эту, хоть на другую на экране)</div>`;
+            const btn = document.getElementById('touchBtn');
+            if (btn) {
+                btn.addEventListener('click', () => {
+                    if (isRunning && currentStepIndex < steps.length && steps[currentStepIndex].actionType === 'touch_button') {
+                        steps[currentStepIndex].done = true;
+                        currentStepIndex++;
+                        renderCurrentStep();
+                    }
+                });
+            }
+        } 
+        else if (step.actionType === "input_text") {
+            dynamicArea.innerHTML = `<input type="text" id="stepInput" placeholder="${step.placeholder || 'введи ответ...'}" style="width:100%; padding:12px; border-radius:60px; border:1px solid #e67e22; font-size:1rem;">
+                                      <button id="submitInput" style="margin-top:12px; background:#e67e22; border:none; padding:10px; border-radius:30px; width:100%; color:white;">✅ ДАЛЕЕ</button>`;
+            const submitBtn = document.getElementById('submitInput');
+            if (submitBtn) {
+                submitBtn.addEventListener('click', () => {
+                    if (isRunning && currentStepIndex < steps.length && steps[currentStepIndex].actionType === 'input_text') {
+                        steps[currentStepIndex].done = true;
+                        currentStepIndex++;
+                        renderCurrentStep();
+                    }
+                });
+            }
+        }
+        else if (step.actionType === "checkbox") {
+            dynamicArea.innerHTML = `<label style="display:flex; align-items:center; gap:12px; background:#fff3e0; padding:12px; border-radius:60px;">
+                                        <input type="checkbox" id="stepCheckbox" style="width:24px;height:24px;"> 
+                                        <span>${step.checkboxLabel || "Подтверждаю"}</span>
+                                      </label>
+                                      <button id="confirmCheckbox" style="margin-top:12px; background:#e67e22; border:none; padding:10px; border-radius:30px; width:100%; color:white;">✅ ПОДТВЕРДИТЬ И ДАЛЬШЕ</button>`;
+            const confirmBtn = document.getElementById('confirmCheckbox');
+            const checkBox = document.getElementById('stepCheckbox');
+            if (confirmBtn) {
+                confirmBtn.addEventListener('click', () => {
+                    if (checkBox && checkBox.checked && isRunning && currentStepIndex < steps.length && steps[currentStepIndex].actionType === 'checkbox') {
+                        steps[currentStepIndex].done = true;
+                        currentStepIndex++;
+                        renderCurrentStep();
+                    } else if (checkBox && !checkBox.checked) {
+                        alert("Поставь галочку — это маленькое действие возвращает контроль.");
+                    }
+                });
+            }
+        }
+        else {
+            // manual – просто кнопка "я сделал"
+            dynamicArea.innerHTML = `<button id="manualDone" style="background:#e67e22; border:none; padding:14px; border-radius:60px; width:100%; color:white;">✅ Я СДЕЛАЛ(А) ЭТОТ ШАГ</button>`;
+            const manualBtn = document.getElementById('manualDone');
+            if (manualBtn) {
+                manualBtn.addEventListener('click', () => {
+                    if (isRunning && currentStepIndex < steps.length && steps[currentStepIndex].actionType === 'manual') {
+                        steps[currentStepIndex].done = true;
+                        currentStepIndex++;
+                        renderCurrentStep();
+                    }
+                });
+            }
+        }
+    }
+
+    // обновление таймера на экране
+    function updateTimerDisplay() {
+        let minutes = Math.floor(timeLeft / 60);
+        let seconds = timeLeft % 60;
+        timerDisplay.innerText = `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+    }
+
+    // стоп-сброс таймера
+    function stopTimer() {
+        if (activeTimer) {
+            clearInterval(activeTimer);
+            activeTimer = null;
+        }
+        isRunning = false;
+        startBtn.disabled = false;
+        startBtn.innerText = "⚡ ЗАПУСТИТЬ ПЕРЕКЛЮЧЕНИЕ ⚡";
+    }
+
+    // запуск таймера и сессии
+    function startNewSession() {
+        if (activeTimer) stopTimer();
+        
+        // полный сброс
+        timeLeft = 60;
+        updateTimerDisplay();
+        resetSteps();
+        currentStepIndex = 0;
+        isRunning = true;
+        
+        renderCurrentStep();
+        
+        activeTimer = setInterval(() => {
+            if (!isRunning) return;
+            if (timeLeft <= 1) {
+                // время вышло
+                if (activeTimer) clearInterval(activeTimer);
+                activeTimer = null;
+                isRunning = false;
+                stepText.innerText = "⏰ ВРЕМЯ ВЫШЛО! ⏰";
+                dynamicArea.innerHTML = `<div style="background:#b0d9b1; border-radius:28px; padding:16px;">Паника не вечна. Если страшно — повтори дыхание (4-2-6) или сделай массаж ушей.<br><strong>Ты молодец, что продержался минуту!</strong></div>`;
+                startBtn.disabled = false;
+                startBtn.innerText = "🌀 НАЧАТЬ ЗАНОВО 🌀";
+            } else {
+                timeLeft--;
+                updateTimerDisplay();
+            }
+        }, 1000);
+        
+        startBtn.disabled = true;
+        startBtn.innerText = "▶️ ПРОТОКОЛ АКТИВЕН... ▶️";
+    }
+
+    startBtn.addEventListener('click', () => {
+        if (isRunning) {
+            // если уже бежит, спросим, но разрешим перезапуск
+            if (confirm("Протокол уже работает. Перезапустить?")) {
+                stopTimer();
+                startNewSession();
+            }
+        } else {
+            startNewSession();
+        }
+    });
+
+    // поддержка касания на кнопку "активная" на случай, если какой-то шаг требует нажатия
+    document.body.addEventListener('click', (e) => {
+        if (!isRunning) return;
+        // на случай если шаг с типом touch_button пропущен через любую кнопку?
+        if (currentStepIndex < steps.length && steps[currentStepIndex].actionType === "touch_button") {
+            // почти любое нажатие, но чтобы не зациклить, пусть срабатывает только если нажали на кнопку или в области динамик
+            const target = e.target;
+            if (target && (target.tagName === 'BUTTON' || target.id === 'touchBtn' || target.closest('#touchBtn'))) {
+                steps[currentStepIndex].done = true;
+                currentStepIndex++;
+                renderCurrentStep();
+            }
+        }
+    });
+
+    // предзагрузка
+    resetSteps();
+    renderCurrentStep();
+    updateTimerDisplay();
+</script>
+</body>
+</html>
